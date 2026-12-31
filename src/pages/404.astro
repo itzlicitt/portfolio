@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<BaseLayout
+  title="Page not found — itzlicitt"
+  description="This page does not exist. Head back to the work or the home page."
+  noindex
+  bodyClass="page-404"
+>
+  <section class="not-found" aria-labelledby="nf-title">
+    <div class="container not-found__inner">
+      <p class="eyebrow">Error 404 — signal lost</p>
+      <svg class="not-found__code" viewBox="0 0 620 300" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="nf-zero" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#D6C7FF" />
+            <stop offset="100%" stop-color="#6F46F5" />
+          </linearGradient>
+        </defs>
+        <text x="310" y="262" text-anchor="middle" class="not-found__num">4<tspan class="not-found__zero">0</tspan>4</text>
+      </svg>
+      <h1 class="not-found__title" id="nf-title">This page isn&rsquo;t<br /><em class="serif">in the library.</em></h1>
+      <p class="not-found__body">
+        The address may have moved, or it never existed. Either way, there is nothing to play here.
+      </p>
+      <div class="not-found__actions">
+        <a class="btn btn--primary" href="/" data-magnetic data-ripple>
+          <span>Back to home</span>
+          <Icon name="arrow-right" size={17} />
+        </a>
+        <a class="btn btn--ghost" href="/#work" data-magnetic data-ripple>
+          <span>See the work</span>
+          <Icon name="arrow-down" size={17} />
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,203 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import DetailHero from '../../../components/DetailHero.astro';
+import ProjectNav from '../../../components/ProjectNav.astro';
+import Icon from '../../../components/Icon.astro';
+import { PROJECTS } from '../../../data/content';
+
+const project = PROJECTS[1]!;
+
+const facts = [
+  { label: 'Status', value: 'Built · used in a real business' },
+  { label: 'Framework', value: 'Flutter · Dart' },
+  { label: 'Storage', value: 'SQLite · sqflite_common_ffi' },
+  { label: 'Reach', value: 'Desktop app · appeared on the Microsoft Store' },
+  { label: 'Domain', value: 'Small-business store management' },
+];
+
+const features = [
+  { name: 'Dashboard / overview', body: 'A quick read on the business at a glance when the app opens.' },
+  { name: 'Customers', body: 'Keep the people who buy from you as records, not memory.' },
+  { name: 'Products', body: 'A catalogue of what is sold, stored alongside everything else.' },
+  { name: 'New sales', body: 'Record a sale as it happens, without a spreadsheet in sight.' },
+  { name: 'Sales history', body: 'Look back at what was sold, with individual line items kept in the database.' },
+  { name: 'Payments', body: 'Track how a sale was settled and keep that history attached to the sale.' },
+  { name: 'Business name customisation', body: 'Put your own shop name on the app — it is your business, not a demo.' },
+  { name: 'Theme customisation', body: 'Adjust the look to suit the person using it all day.' },
+  { name: 'Persistent local database', body: 'Everything is stored on the machine in SQLite through sqflite_common_ffi. Close the app, open it again — the data is still there.' },
+];
+
+const tables = [
+  { name: 'customers', note: 'People the shop sells to.' },
+  { name: 'products', note: 'What the shop sells.' },
+  { name: 'sales', note: 'Each sale that was made.' },
+  { name: 'sale_items', note: 'The individual products on a sale.' },
+  { name: 'payments', note: 'How each sale was paid.' },
+];
+
+const workflow = [
+  { label: 'Patients', value: 'Names and mobile numbers.' },
+  { label: 'Operations', value: 'Operation plans and OT dates.' },
+  { label: 'Places', value: 'Village and “care of” details.' },
+  { label: 'Payments', value: 'Payment information — Cash or PMJAY.' },
+  { label: 'Money', value: 'Money tracking across the diary.' },
+];
+---
+
+<BaseLayout
+  title="StorOS — Store manager for small business | itzlicitt"
+  description="StorOS is a practical Flutter desktop app for small businesses: customers, products, sales, payments and history backed by a persistent local SQLite database."
+  ogImage="/og/og-storos.png"
+  ogImageAlt="StorOS — small-business store manager, concept artwork"
+  ogType="article"
+  bodyClass="page-detail"
+>
+  <DetailHero
+    project={project}
+    lead="A desktop app that keeps a small shop’s customers, products, sales and payments in one place — built with Flutter and backed by a local SQLite database that stays on the machine."
+    facts={facts}
+  />
+
+  <section class="detail-section" aria-labelledby="shipped-title">
+    <div class="container">
+      <div class="status-banner status-banner--built" data-reveal>
+        <div class="status-banner__head">
+          <span class="status-banner__badge status-banner__badge--built"><span class="status-dot"></span>Built &amp; in use</span>
+          <p class="mono">Flutter desktop · local-first data</p>
+        </div>
+        <h2 class="status-banner__title" id="shipped-title">Software doing<br /><em class="serif">a real job.</em></h2>
+        <p class="status-banner__body">
+          StorOS is not a concept. It is a working store-management app shaped around how a small
+          business actually runs, and it has appeared on the Microsoft Store. It is also the
+          practical half of my work: a real product for real records, built and maintained solo.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="detail-section" aria-labelledby="features-title">
+    <div class="container">
+      <header class="detail-head" data-reveal>
+        <p class="eyebrow">01 — What it does</p>
+        <h2 class="detail-title" id="features-title">Everything a small shop<br /><em class="serif">actually records.</em></h2>
+      </header>
+
+      <ul class="feature-grid" data-reveal-group>
+        {features.map((feature, index) => (
+          <li class="feature" data-reveal>
+            <span class="feature__index">{String(index + 1).padStart(2, '0')}</span>
+            <div>
+              <h3 class="feature__name">{feature.name}</h3>
+              <p class="feature__body">{feature.body}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="detail-section" aria-labelledby="data-title">
+    <div class="container">
+      <header class="detail-head" data-reveal>
+        <p class="eyebrow">02 — Under the hood</p>
+        <h2 class="detail-title" id="data-title">Flutter on top,<br /><em class="serif">SQLite underneath.</em></h2>
+      </header>
+
+      <div class="storos-split">
+        <div class="storos-split__copy" data-reveal>
+          <p>
+            The interface is Flutter with Dart, so one codebase covers the desktop window and the
+            components inside it. The data layer is a persistent local SQLite database accessed
+            through <code>sqflite_common_ffi</code> — the FFI-backed SQLite binding for desktop Dart.
+          </p>
+          <p>
+            That choice is deliberate: a shop should not need a network connection or an account to
+            record a sale. The database lives on the machine, and the app opens it straight away.
+          </p>
+          <ul class="tag-list">
+            {project.stack.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+
+        <div class="db-card" data-reveal="right">
+          <div class="db-card__head">
+            <span class="mono">storos · sqlite schema</span>
+            <span class="db-card__pill">local file</span>
+          </div>
+          <ul class="db-tables">
+            {tables.map((table) => (
+              <li>
+                <span class="db-tables__name">{table.name}</span>
+                <span class="db-tables__note">{table.note}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="db-card__foot">Five tables keep the core records connected: one sale, its line items, and how it was paid.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="detail-section" aria-labelledby="workflow-title">
+    <div class="container">
+      <div class="clinic" data-reveal>
+        <div class="clinic__copy">
+          <p class="eyebrow eyebrow--paper">03 — Related workflow</p>
+          <h2 class="detail-title clinic__title" id="workflow-title">The clinic diary<br /><em class="serif">next to the shop.</em></h2>
+          <p class="clinic__lead">
+            A related piece of work grew out of my father&rsquo;s clinic: a patient diary that
+            records the details a small practice needs every day, in one place.
+          </p>
+          <p class="clinic__note">
+            This is a related workflow in the same small-business, local-data family — not a list of
+            StorOS features. They are shown together because they share a context and a philosophy:
+            practical software for real records, kept close to the people who use it.
+          </p>
+        </div>
+        <ul class="clinic__list" aria-label="Clinic diary workflow details">
+          {workflow.map((item, index) => (
+            <li>
+              <span class="clinic__num">0{index + 1}</span>
+              <span class="clinic__label">{item.label}</span>
+              <span class="clinic__value">{item.value}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="detail-section" aria-labelledby="storos-notes-title">
+    <div class="container">
+      <header class="detail-head" data-reveal>
+        <p class="eyebrow">04 — Notes</p>
+        <h2 class="detail-title" id="storos-notes-title">Built for a counter,<br /><em class="serif">not a pitch deck.</em></h2>
+      </header>
+
+      <div class="note-grid" data-reveal-group>
+        <article class="note-card" data-reveal>
+          <span class="note-card__index">01</span>
+          <h3 class="note-card__title">Why Flutter?</h3>
+          <p class="note-card__body">A single Dart codebase that produces a proper desktop window, with a widget system quick enough to shape around a shop&rsquo;s workflow without fighting the framework.</p>
+        </article>
+        <article class="note-card" data-reveal>
+          <span class="note-card__index">02</span>
+          <h3 class="note-card__title">Why SQLite?</h3>
+          <p class="note-card__body">Sales, stock and payments are structured, relational records. SQLite gives them a home on the machine with no server to run — sqflite_common_ffi makes that work on desktop.</p>
+        </article>
+        <article class="note-card" data-reveal>
+          <span class="note-card__index">03</span>
+          <h3 class="note-card__title">On the Microsoft Store</h3>
+          <p class="note-card__body">StorOS appeared on the Microsoft Store — a useful test of packaging and shipping a real app. A store link is not included on this page yet rather than pointing at something unverified.</p>
+        </article>
+      </div>
+
+      <p class="detail-disclaimer detail-disclaimer--paper" data-reveal>
+        <Icon name="spark" size={16} />
+        <span>The layout on this page and the artwork above are concept artwork, not screenshots of StorOS. The app icon is the real icon.</span>
+      </p>
+    </div>
+  </section>
+
+  <ProjectNav current="storos" />
+</BaseLayout>

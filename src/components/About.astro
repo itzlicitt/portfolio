@@ -1,0 +1,104 @@
+---
+import Icon from './Icon.astro';
+import { PRINCIPLES, WORKBENCH_PROCESS } from '../data/content';
+
+const quickFacts = [
+  { k: 'Based', v: 'The internet' },
+  { k: 'Mode', v: 'Solo, independent' },
+  { k: 'Daily OS', v: 'Arch Linux · Hyprland' },
+  { k: 'Currently', v: 'Learning C++20 + Qt 6' },
+];
+---
+
+<section class="section about" id="about" aria-labelledby="about-title">
+  <div class="container">
+    <header class="section-head" data-reveal-group>
+      <p class="eyebrow" data-reveal>02 — About</p>
+      <div class="section-head__row">
+        <h2 class="section-title" id="about-title" data-reveal>
+          A generalist on<br /><em class="serif">purpose.</em>
+        </h2>
+        <p class="section-head__aside" data-reveal>
+          I work alone, by choice. That means I get to touch everything — the idea, the interface,
+          the database, the packaging, the obscure audio pipeline at 1&nbsp;a.m.
+        </p>
+      </div>
+    </header>
+
+    <div class="about__grid">
+      <aside class="about__card" data-reveal="left">
+        <div class="about__monogram" aria-hidden="true">
+          <span>itz</span>
+          <span class="about__monogram-dot"></span>
+          <span class="about__monogram-sub">independent developer</span>
+        </div>
+        <blockquote class="about__quote">
+          <p>&ldquo;Jack of all trades, master of none, but still better than master of one.&rdquo;</p>
+          <footer>— the motto I actually build by</footer>
+        </blockquote>
+        <dl class="about__facts">
+          {quickFacts.map((fact) => (
+            <div>
+              <dt>{fact.k}</dt>
+              <dd>{fact.v}</dd>
+            </div>
+          ))}
+        </dl>
+        <a class="btn btn--ghost about__cta" href="#contact" data-magnetic data-ripple>
+          <span>Get in touch</span>
+          <Icon name="arrow-right" size={17} />
+        </a>
+      </aside>
+
+      <div class="about__main">
+        <div class="about__prose" data-reveal-group>
+          <p class="about__lead" data-reveal>
+            I&rsquo;m itzlicitt. I build software because I want to know how it works — and because
+            someone, usually me or someone close to me, needs it to work.
+          </p>
+          <p data-reveal>
+            My projects tend to start the same way: a small annoyance, a missing tool, a question.{' '}
+            <strong>StorOS</strong> came from the need to run a small shop&rsquo;s stock, sales and payments without
+            fighting a spreadsheet. <strong>SONORA</strong> comes from wanting a desktop player that treats a local
+            music library with care.{' '}
+            <strong>GENESIS</strong> comes from wanting to actually understand what happens inside a neural network instead of importing it.
+          </p>
+          <p data-reveal>
+            I am mostly self-directed: reading, rebuilding, breaking things, then reading again. That means
+            I am honest about what is finished and what is still a prototype — and I would rather show a
+            real early build than a polished lie. When I am not writing code I am usually tuning my Linux
+            setup, exploring a codebase to learn from it, or turning an idea into a rough concept.
+          </p>
+        </div>
+
+        <ol class="principles" data-reveal-group>
+          {PRINCIPLES.map((principle) => (
+            <li class="principle" data-reveal>
+              <span class="principle__index">{principle.index}</span>
+              <div>
+                <h3 class="principle__title">{principle.title}</h3>
+                <p class="principle__body">{principle.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+
+    <div class="process" data-reveal-group>
+      <div class="process__head" data-reveal>
+        <p class="eyebrow eyebrow--plain">How a project moves</p>
+        <p class="process__note">No formal agency process. Just a loop that keeps shipping.</p>
+      </div>
+      <ol class="process__steps">
+        {WORKBENCH_PROCESS.map((step, index) => (
+          <li class="process-step" data-reveal style={`--i:${index}`}>
+            <span class="process-step__num">{step.step}</span>
+            <h3 class="process-step__title">{step.title}</h3>
+            <p class="process-step__body">{step.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>

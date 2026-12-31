@@ -1,0 +1,28 @@
+---
+import Icon from './Icon.astro';
+import { PROJECTS } from '../data/content';
+
+interface Props {
+  current: string;
+}
+
+const { current } = Astro.props;
+const index = PROJECTS.findIndex((p) => p.id === current);
+const next = PROJECTS[(index + 1) % PROJECTS.length] ?? PROJECTS[0];
+---
+
+<section class="project-nav" aria-label="Next project">
+  <div class="container">
+    <a class="project-nav__link" href={next!.href ?? '/#work'} data-cursor="Next">
+      <span class="project-nav__meta">
+        <span class="eyebrow eyebrow--plain">Next project</span>
+        <span class="mono">{next!.index} — {next!.kicker}</span>
+      </span>
+      <span class="project-nav__name">
+        {next!.name}
+        <Icon name="arrow-right" size={30} />
+      </span>
+      <span class="project-nav__tagline">{next!.tagline}</span>
+    </a>
+  </div>
+</section>

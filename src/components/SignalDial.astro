@@ -1,0 +1,137 @@
+---
+const ticks = Array.from({ length: 72 }, (_, i) => {
+  const angle = i * 5;
+  const major = i % 6 === 0;
+  return { angle, major, i };
+});
+const bars = [18, 34, 24, 52, 76, 40, 64, 88, 46, 70, 30, 58, 84, 44, 26, 60, 38, 72, 50, 28, 42, 66, 32, 20];
+---
+
+<div class="hero__visual" data-hero-visual>
+  <div class="signal-dial" aria-hidden="true">
+    <div class="signal-dial__glow"></div>
+
+    <svg class="signal-dial__svg" viewBox="0 0 560 560" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="dial-core" cx="50%" cy="42%" r="62%">
+          <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.55" />
+          <stop offset="46%" stop-color="#4A1FB8" stop-opacity="0.28" />
+          <stop offset="100%" stop-color="#0B0714" stop-opacity="0.95" />
+        </radialGradient>
+        <linearGradient id="dial-arc" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#D6C7FF" />
+          <stop offset="55%" stop-color="#8B5CF6" />
+          <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="dial-wave" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#F6F1FC" />
+          <stop offset="55%" stop-color="#C4B0FF" />
+          <stop offset="100%" stop-color="#8B5CF6" />
+        </linearGradient>
+        <radialGradient id="dial-hot" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFB48A" stop-opacity="0.9" />
+          <stop offset="100%" stop-color="#FFB48A" stop-opacity="0" />
+        </radialGradient>
+        <filter id="dial-soft" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="10" />
+        </filter>
+      </defs>
+
+      <!-- outer bezel -->
+      <circle cx="280" cy="280" r="268" stroke="rgba(246,241,252,0.1)" stroke-width="1" />
+      <circle cx="280" cy="280" r="214" stroke="rgba(246,241,252,0.08)" stroke-width="1" />
+
+      <!-- tick ring -->
+      <g class="signal-dial__ticks">
+        {ticks.map((t) => (
+          <line
+            x1="280"
+            y1={t.major ? 34 : 38}
+            x2="280"
+            y2={t.major ? 52 : 44}
+            stroke={t.major ? 'rgba(214,199,255,0.5)' : 'rgba(246,241,252,0.2)'}
+            stroke-width={t.major ? 1.4 : 1}
+            transform={`rotate(${t.angle} 280 280)`}
+          />
+        ))}
+      </g>
+
+      <!-- rotating outer arc -->
+      <g class="signal-dial__orbit signal-dial__orbit--outer">
+        <circle cx="280" cy="280" r="240" stroke="rgba(139,92,246,0.22)" stroke-width="1" stroke-dasharray="2 10" />
+        <path d="M280 40 A240 240 0 0 1 486 156" stroke="url(#dial-arc)" stroke-width="2.5" stroke-linecap="round" />
+        <circle cx="486" cy="156" r="5" fill="#D6C7FF" />
+        <circle cx="486" cy="156" r="14" fill="#D6C7FF" opacity="0.25" filter="url(#dial-soft)" />
+      </g>
+
+      <!-- inner rotating arc, reverse -->
+      <g class="signal-dial__orbit signal-dial__orbit--inner">
+        <circle cx="280" cy="280" r="176" stroke="rgba(246,241,252,0.1)" stroke-width="1" stroke-dasharray="1 7" />
+        <path d="M280 104 A176 176 0 0 1 432 192" stroke="rgba(255,180,138,0.8)" stroke-width="1.6" stroke-linecap="round" />
+        <circle cx="432" cy="192" r="3.5" fill="#FFB48A" />
+      </g>
+
+      <!-- core -->
+      <circle cx="280" cy="280" r="150" fill="url(#dial-core)" stroke="rgba(214,199,255,0.24)" stroke-width="1" />
+      <circle cx="280" cy="280" r="150" stroke="rgba(214,199,255,0.06)" stroke-width="16" />
+
+      <!-- crosshair -->
+      <g stroke="rgba(246,241,252,0.1)" stroke-width="1">
+        <line x1="280" y1="118" x2="280" y2="166" />
+        <line x1="280" y1="394" x2="280" y2="442" />
+        <line x1="118" y1="280" x2="166" y2="280" />
+        <line x1="394" y1="280" x2="442" y2="280" />
+      </g>
+
+      <!-- waveform bars -->
+      <g class="signal-dial__wave">
+        {bars.map((h, i) => {
+          const x = 196 + i * 7;
+          const top = 280 - h;
+          return (
+            <rect
+              x={x}
+              y={top}
+              width="3.2"
+              height={h * 2}
+              rx="1.6"
+              fill="url(#dial-wave)"
+              opacity={0.55 + (i % 5) * 0.09}
+              style={`--i:${i}`}
+            />
+          );
+        })}
+      </g>
+
+      <!-- baseline -->
+      <line x1="186" y1="280" x2="374" y2="280" stroke="rgba(246,241,252,0.22)" stroke-width="1" />
+      <circle cx="280" cy="280" r="26" fill="url(#dial-hot)" opacity="0.6" filter="url(#dial-soft)" />
+
+      <!-- corner brackets -->
+      <g stroke="rgba(214,199,255,0.5)" stroke-width="1.4" stroke-linecap="round">
+        <path d="M28 74V28h46" />
+        <path d="M486 28h46v46" />
+        <path d="M532 486v46h-46" />
+        <path d="M74 532H28v-46" />
+      </g>
+    </svg>
+
+    <div class="signal-dial__readout signal-dial__readout--top">
+      <span class="signal-dial__pulse"></span>
+      <span>now building</span>
+      <strong>SONORA</strong>
+    </div>
+    <div class="signal-dial__readout signal-dial__readout--right">
+      <span>local files only</span>
+      <strong>flac · wav · mp3</strong>
+    </div>
+    <div class="signal-dial__readout signal-dial__readout--bottom">
+      <span>signal strength</span>
+      <strong>curious / 10</strong>
+    </div>
+    <div class="signal-dial__chip">
+      <span class="signal-dial__chip-dot"></span>
+      <span>Arch Linux · Hyprland</span>
+    </div>
+  </div>
+</div>

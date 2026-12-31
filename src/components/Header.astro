@@ -1,0 +1,117 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { NAV_ITEMS, SOCIALS } from '../data/site';
+import { sectionHref } from '../lib/links';
+
+const pathname = Astro.url.pathname;
+const isHome = pathname === '/';
+const logoHref = isHome ? '#top' : '/';
+const contactHref = sectionHref('contact', pathname);
+const github = SOCIALS[0];
+---
+
+<header class="site-header" data-header>
+  <div class="container site-header__inner">
+    <Logo href={logoHref} />
+
+    <nav class="site-nav" aria-label="Primary">
+      <ul class="site-nav__list">
+        {NAV_ITEMS.map((item) => (
+          <li>
+            <a class="site-nav__link" href={sectionHref(item.id, pathname)} data-nav-id={item.id}>
+              <span class="site-nav__dot" aria-hidden="true"></span>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <a
+        class="header-github"
+        href={github.href}
+        target="_blank"
+        rel="me noopener noreferrer"
+        aria-label="GitHub (opens in new tab)"
+        data-cursor="GitHub"
+      >
+        <Icon name="github" size={18} />
+        <span>GitHub</span>
+        <Icon name="arrow-up-right" size={14} class="header-github__arrow" />
+      </a>
+      <a
+        class="btn btn--primary btn--small site-header__cta"
+        href={contactHref}
+        data-magnetic
+        data-ripple
+        data-cursor="Say hi"
+      >
+        <span>Start a project</span>
+        <Icon name="arrow-up-right" size={16} />
+      </a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        data-menu-open
+      >
+        <Icon name="menu" size={22} />
+      </button>
+    </div>
+  </div>
+  <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<dialog class="mobile-menu" id="mobile-menu" aria-label="Site menu" data-mobile-menu>
+  <div class="mobile-menu__inner">
+    <div class="mobile-menu__top">
+      <Logo href={logoHref} />
+      <button class="menu-toggle menu-toggle--close" type="button" aria-label="Close menu" data-menu-close>
+        <Icon name="close" size={22} />
+      </button>
+    </div>
+
+    <nav aria-label="Mobile primary">
+      <ul class="mobile-menu__nav">
+        {NAV_ITEMS.map((item, index) => (
+          <li style={`--i:${index}`}>
+            <a href={sectionHref(item.id, pathname)} data-menu-link>
+              <span class="mobile-menu__index">0{index + 1}</span>
+              <span>{item.label}</span>
+              <Icon name="arrow-up-right" size={22} />
+            </a>
+          </li>
+        ))}
+        <li style="--i:4">
+          <a href={contactHref} data-menu-link>
+            <span class="mobile-menu__index">05</span>
+            <span>Contact</span>
+            <Icon name="arrow-up-right" size={22} />
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="mobile-menu__foot">
+      <a class="btn btn--primary" href={contactHref} data-menu-link data-ripple>
+        <span>Start a project</span>
+        <Icon name="arrow-right" size={18} />
+      </a>
+      <ul class="mobile-menu__socials" aria-label="Social links">
+        {SOCIALS.map((social) => (
+          <li>
+            <a href={social.href} target="_blank" rel="me noopener noreferrer" aria-label={`${social.label} (opens in new tab)`}>
+              <Icon name={social.icon} size={18} />
+              <span>{social.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="mobile-menu__motto">Independent by choice.<br /><em>Building by curiosity.</em></p>
+    </div>
+  </div>
+</dialog>

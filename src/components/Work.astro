@@ -1,0 +1,81 @@
+---
+import Icon from './Icon.astro';
+import ProjectArt from './ProjectArt.astro';
+import { PROJECTS } from '../data/content';
+---
+
+<section class="section work" id="work" aria-labelledby="work-title">
+  <div class="container">
+    <header class="section-head" data-reveal-group>
+      <p class="eyebrow" data-reveal>01 — Selected work</p>
+      <div class="section-head__row">
+        <h2 class="section-title" id="work-title" data-reveal>
+          Software with a<br /><em class="serif">reason to exist.</em>
+        </h2>
+        <p class="section-head__aside" data-reveal>
+          Two projects get most of my attention right now. One is a native player still finding its feet;
+          the other is already doing a job in the real world. Both started from a genuine need.
+        </p>
+      </div>
+    </header>
+
+    {PROJECTS.map((project) => (
+      project.theme === 'violet' ? (
+        <article class:list={['project', 'project--violet']} data-reveal data-tilt="2" aria-labelledby={`project-${project.id}`}>
+          <div class="project__art">
+            <ProjectArt art={project.art} />
+          </div>
+          <div class="project__body">
+            <div class="project__meta">
+              <span class="project__index">{project.index}</span>
+              <span class="project__status"><span class="status-dot"></span>{project.status}</span>
+            </div>
+            <p class="project__kicker">{project.kicker}</p>
+            <h3 class="project__name" id={`project-${project.id}`}>{project.name}</h3>
+            <p class="project__tagline">{project.tagline}</p>
+            <p class="project__summary">{project.summary}</p>
+            <ul class="tag-list" aria-label={`${project.name} stack`}>
+              {project.stack.map((item) => <li>{item}</li>)}
+            </ul>
+            {project.href && (
+              <a class="btn btn--ghost project__link" href={project.href} data-magnetic data-ripple data-cursor="Case study">
+                <span>Read the case study</span>
+                <Icon name="arrow-right" size={17} />
+              </a>
+            )}
+          </div>
+        </article>
+      ) : (
+        <article class="project project--paper theme-paper" data-reveal aria-labelledby={`project-${project.id}`}>
+          <div class="project__body">
+            <div class="project__meta">
+              <span class="project__index">{project.index}</span>
+              <span class="project__status"><span class="status-dot"></span>{project.status}</span>
+            </div>
+            <p class="project__kicker">{project.kicker}</p>
+            <h3 class="project__name" id={`project-${project.id}`}>{project.name}</h3>
+            <p class="project__tagline">{project.tagline}</p>
+            <p class="project__summary">{project.summary}</p>
+            <ul class="tag-list" aria-label={`${project.name} stack`}>
+              {project.stack.map((item) => <li>{item}</li>)}
+            </ul>
+            {project.href && (
+              <a class="btn btn--paper project__link" href={project.href} data-magnetic data-ripple data-cursor="Case study">
+                <span>Read the case study</span>
+                <Icon name="arrow-right" size={17} />
+              </a>
+            )}
+          </div>
+          <div class="project__art project__art--paper">
+            <ProjectArt art={project.art} />
+          </div>
+        </article>
+      )
+    ))}
+
+    <p class="work__more" data-reveal>
+      Smaller things live in the lab —
+      <a href="#lab">Spotube UI study, GENESIS, and the Linux setup <Icon name="arrow-down" size={15} /></a>
+    </p>
+  </div>
+</section>

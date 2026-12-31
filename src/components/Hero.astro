@@ -1,0 +1,83 @@
+---
+import Icon from './Icon.astro';
+import SignalDial from './SignalDial.astro';
+import { SOCIALS } from '../data/site';
+
+const heroFacts = [
+  { label: 'Now building', title: 'SONORA', note: 'Native local-file music player in C++20 and Qt 6.', href: '/work/sonora/' },
+  { label: 'Shipped', title: 'StorOS', note: 'Flutter + SQLite store manager for small business.', href: '/work/storos/' },
+  { label: 'Off the clock', title: 'Experiments', note: 'Spotube UI study, GENESIS, Linux ricing.', href: '#lab' },
+];
+---
+
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <p class="eyebrow hero__eyebrow" data-hero-item style="--d:0">
+        Independent developer <span class="hero__eyebrow-sep">/</span> Solo builder
+      </p>
+
+      <h1 class="hero__title" id="hero-title">
+        <span class="hero__line" data-hero-line style="--d:1"><span>Independent</span></span>
+        <span class="hero__line" data-hero-line style="--d:2"><span>by <em class="serif">choice.</em></span></span>
+        <span class="hero__line" data-hero-line style="--d:3"><span>Building by</span></span>
+        <span class="hero__line" data-hero-line style="--d:4"><span><em class="serif">curiosity.</em></span></span>
+      </h1>
+
+      <p class="hero__lede" data-hero-item style="--d:5">
+        I&rsquo;m <strong>itzlicitt</strong> — a solo developer who likes software that actually works.
+        Right now I&rsquo;m teaching myself native desktop audio with <strong>SONORA</strong>, keeping{' '}
+        <strong>StorOS</strong> useful for real shops, and chasing whatever looks interesting next.
+      </p>
+
+      <div class="hero__actions" data-hero-item style="--d:6">
+        <a class="btn btn--primary" href="#work" data-magnetic data-ripple data-cursor="Explore">
+          <span>Explore the work</span>
+          <Icon name="arrow-down" size={17} />
+        </a>
+        <a class="btn btn--ghost" href="#about" data-magnetic data-ripple>
+          <span>Who I am</span>
+          <Icon name="arrow-right" size={17} />
+        </a>
+      </div>
+
+      <ul class="hero__socials" aria-label="Social profiles" data-hero-item style="--d:7">
+        {SOCIALS.map((social) => (
+          <li>
+            <a
+              href={social.href}
+              target="_blank"
+              rel="me noopener noreferrer"
+              aria-label={`${social.label} (opens in new tab)`}
+              data-cursor={social.label}
+            >
+              <Icon name={social.icon} size={17} />
+              <span>{social.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="hero__stage" data-hero-item style="--d:4">
+      <SignalDial />
+    </div>
+  </div>
+
+  <div class="container hero__facts" data-hero-item style="--d:8">
+    {heroFacts.map((fact) => (
+      <a class="hero-fact" href={fact.href} data-cursor="View">
+        <span class="hero-fact__label">{fact.label}</span>
+        <span class="hero-fact__title">
+          {fact.title}
+          <Icon name="arrow-up-right" size={17} />
+        </span>
+        <span class="hero-fact__note">{fact.note}</span>
+      </a>
+    ))}
+    <div class="hero__scroll" aria-hidden="true">
+      <span class="hero__scroll-track"><span></span></span>
+      <span>Scroll</span>
+    </div>
+  </div>
+</section>

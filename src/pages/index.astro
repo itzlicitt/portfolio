@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Work from '../components/Work.astro';
+import About from '../components/About.astro';
+import Stack from '../components/Stack.astro';
+import Lab from '../components/Lab.astro';
+import Contact from '../components/Contact.astro';
+import Icon from '../components/Icon.astro';
+
+const marqueeWords = ['Independent by choice', 'Building by curiosity', 'Local-first', 'Learning in public', 'Desktop software', 'Always shipping something'];
+---
+
+<BaseLayout bodyClass="page-home">
+  <Hero />
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      {[0, 1].map((copy) => (
+        <div class="ticker__group" aria-hidden={copy === 1 ? 'true' : undefined}>
+          {marqueeWords.map((word) => (
+            <span class="ticker__item">
+              {word}
+              <Icon name="spark" size={16} class="ticker__star" />
+            </span>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <Work />
+  <About />
+  <Stack />
+  <Lab />
+  <Contact />
+
+  <section class="motto" aria-label="Motto">
+    <div class="container motto__inner" data-reveal>
+      <Icon name="spark" size={22} class="motto__icon" />
+      <p class="motto__text">
+        Jack of all trades, master of none,<br />
+        <em class="serif">but still better than master of one.</em>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

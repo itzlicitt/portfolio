@@ -1,0 +1,59 @@
+---
+import Icon from './Icon.astro';
+import ProjectArt from './ProjectArt.astro';
+import type { Project } from '../data/content';
+
+interface Props {
+  project: Project;
+  lead: string;
+  facts: { label: string; value: string }[];
+}
+
+const { project, lead, facts } = Astro.props;
+const isPaper = project.theme === 'paper';
+---
+
+<section class:list={['detail-hero', isPaper && 'detail-hero--paper theme-paper']} aria-labelledby="detail-title">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/"><span>Home</span></a>
+      <span class="crumbs__sep" aria-hidden="true">/</span>
+      <a href="/#work"><span>Work</span></a>
+      <span class="crumbs__sep" aria-hidden="true">/</span>
+      <span aria-current="page">{project.name}</span>
+    </nav>
+
+    <div class="detail-hero__grid">
+      <div class="detail-hero__copy">
+        <p class="eyebrow" data-reveal>Case study {project.index} — {project.kicker}</p>
+        <h1 class="detail-hero__title" id="detail-title" data-reveal>{project.name}</h1>
+        <p class="detail-hero__tagline" data-reveal>{project.tagline}</p>
+        <p class="detail-hero__lead" data-reveal>{lead}</p>
+
+        <div class="detail-hero__actions" data-reveal>
+          <a class="btn btn--primary" href="/#contact" data-magnetic data-ripple data-cursor="Say hi">
+            <span>Talk about this project</span>
+            <Icon name="arrow-right" size={17} />
+          </a>
+          <a class="btn btn--ghost" href="/#work" data-magnetic data-ripple>
+            <span>All work</span>
+            <Icon name="arrow-left" size={17} />
+          </a>
+        </div>
+      </div>
+
+      <div class="detail-hero__art" data-reveal="right">
+        <ProjectArt art={project.art} />
+      </div>
+    </div>
+
+    <dl class="detail-facts" data-reveal-group>
+      {facts.map((fact) => (
+        <div data-reveal>
+          <dt>{fact.label}</dt>
+          <dd>{fact.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>

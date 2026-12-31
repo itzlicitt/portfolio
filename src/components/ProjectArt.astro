@@ -1,0 +1,105 @@
+---
+interface Props {
+  art: 'sonora' | 'storos';
+  class?: string;
+}
+
+const { art, class: className = '' } = Astro.props;
+
+const sonoraGrooves = Array.from({ length: 7 }, (_, i) => 118 + i * 17);
+const sonoraWave = [8, 15, 10, 24, 38, 20, 30, 46, 24, 34, 16, 28, 40, 22, 12, 30, 18, 36, 26, 14, 20, 32, 16, 10];
+---
+
+{art === 'sonora' ? (
+  <div class:list={['art', 'art--sonora', className]} aria-hidden="true">
+    <div class="art-sonora__noise"></div>
+    <div class="art-sonora__sleeve">
+      <span class="art-sonora__catalog">SLV—001 / 33 RPM</span>
+      <div class="art-sonora__disc">
+        <svg viewBox="0 0 360 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="s-disc" cx="42%" cy="36%" r="70%">
+              <stop offset="0%" stop-color="#3B2270" />
+              <stop offset="55%" stop-color="#170D2E" />
+              <stop offset="100%" stop-color="#0A0616" />
+            </radialGradient>
+            <linearGradient id="s-shine" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#D6C7FF" stop-opacity="0.42" />
+              <stop offset="40%" stop-color="#D6C7FF" stop-opacity="0" />
+              <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.3" />
+            </linearGradient>
+            <linearGradient id="s-label" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#B79CFF" />
+              <stop offset="55%" stop-color="#7A4BF0" />
+              <stop offset="100%" stop-color="#3A1B8F" />
+            </linearGradient>
+          </defs>
+          <circle cx="180" cy="180" r="168" fill="url(#s-disc)" />
+          {sonoraGrooves.map((r) => (
+            <circle cx="180" cy="180" r={r} stroke="rgba(214,199,255,0.13)" stroke-width="1" />
+          ))}
+          <circle cx="180" cy="180" r="168" stroke="url(#s-shine)" stroke-width="2" />
+          <path d="M180 12a168 168 0 0 1 132 66L180 180Z" fill="url(#s-shine)" opacity="0.55" />
+          <circle cx="180" cy="180" r="66" fill="url(#s-label)" />
+          <circle cx="180" cy="180" r="66" stroke="rgba(246,241,252,0.35)" stroke-width="1" />
+          <circle cx="180" cy="180" r="58" stroke="rgba(11,7,20,0.35)" stroke-width="1" stroke-dasharray="2 6" />
+          <text x="180" y="168" text-anchor="middle" fill="#F6F1FC" font-family="Space Grotesk, sans-serif" font-weight="600" font-size="23" letter-spacing="-1">SONORA</text>
+          <text x="180" y="186" text-anchor="middle" fill="rgba(246,241,252,0.72)" font-family="JetBrains Mono, monospace" font-size="7.5" letter-spacing="2.4">LOCAL FILES</text>
+          <path d="M152 200h56" stroke="rgba(246,241,252,0.45)" stroke-width="1" />
+          <text x="180" y="214" text-anchor="middle" fill="rgba(246,241,252,0.7)" font-family="JetBrains Mono, monospace" font-size="6.5" letter-spacing="1.6">FLAC · WAV · MP3 · OGG</text>
+          <circle cx="180" cy="180" r="8" fill="#0B0714" />
+          <circle cx="180" cy="180" r="3" fill="#D6C7FF" />
+        </svg>
+      </div>
+      <div class="art-sonora__type">
+        <span class="art-sonora__kicker">A local-first player</span>
+        <span class="art-sonora__title">SO<em>NO</em>RA</span>
+      </div>
+      <div class="art-sonora__wave">
+        <svg viewBox="0 0 460 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          {sonoraWave.map((h, i) => (
+            <rect x={i * 19.4 + 2} y={35 - h} width="5" height={h * 2} rx="2.5" fill={i % 7 === 3 ? '#FFB48A' : '#D6C7FF'} opacity={0.35 + (i % 4) * 0.18} />
+          ))}
+        </svg>
+      </div>
+      <span class="art__tag">Concept artwork — not a screenshot</span>
+    </div>
+    <div class="art-sonora__glow"></div>
+  </div>
+) : (
+  <div class:list={['art', 'art--storos', className]} aria-hidden="true">
+    <div class="art-storos__grid"></div>
+    <div class="art-storos__sheet art-storos__sheet--back">
+      <div class="art-storos__receipt">
+        <span class="art-storos__receipt-head">STOROS · DAILY SUMMARY</span>
+        <div class="art-storos__receipt-row"><span>Sales</span><span>— — —</span></div>
+        <div class="art-storos__receipt-row"><span>Cash</span><span>— — —</span></div>
+        <div class="art-storos__receipt-row"><span>UPI / Card</span><span>— — —</span></div>
+        <div class="art-storos__receipt-row"><span>PMJAY</span><span>— — —</span></div>
+        <div class="art-storos__receipt-row art-storos__receipt-row--total"><span>Recorded locally</span><span>SQLite</span></div>
+        <div class="art-storos__barcode"></div>
+      </div>
+    </div>
+    <div class="art-storos__sheet art-storos__sheet--front">
+      <div class="art-storos__bar">
+        <img src="/images/storos-icon.webp" alt="" width="34" height="34" loading="lazy" decoding="async" />
+        <div>
+          <strong>StorOS</strong>
+          <span>Store overview</span>
+        </div>
+        <span class="art-storos__pill">Local database</span>
+      </div>
+      <div class="art-storos__tiles">
+        <div class="art-storos__tile"><span>Customers</span><strong>—</strong><i></i></div>
+        <div class="art-storos__tile"><span>Products</span><strong>—</strong><i></i></div>
+        <div class="art-storos__tile art-storos__tile--accent"><span>New sale</span><strong>+</strong><i></i></div>
+      </div>
+      <div class="art-storos__list">
+        <div class="art-storos__row"><span class="art-storos__row-dot"></span><span>Sales history</span><em>Sale items · payments</em></div>
+        <div class="art-storos__row"><span class="art-storos__row-dot"></span><span>Customers</span><em>Details that stay on device</em></div>
+        <div class="art-storos__row"><span class="art-storos__row-dot"></span><span>Payments</span><em>Cash · digital · PMJAY</em></div>
+      </div>
+    </div>
+    <span class="art__tag art__tag--paper">Concept artwork — not a screenshot</span>
+  </div>
+)}

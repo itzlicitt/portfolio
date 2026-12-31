@@ -1,0 +1,113 @@
+---
+import Icon from './Icon.astro';
+import { ENVIRONMENT, STACK_GROUPS } from '../data/content';
+
+const softwareEnv = [
+  'Arch Linux', 'Wayland', 'Hyprland', 'SDDM', 'Zsh', 'Kitty', 'Neovim', 'Starship',
+  'Yazi', 'Fuzzel', 'Waybar', 'Quickshell', 'Awww', 'Catppuccin-inspired palette', 'Custom keybindings', 'Translucent UI',
+];
+
+const hardware = [
+  { label: 'CPU', value: ENVIRONMENT.cpu },
+  { label: 'GPU', value: ENVIRONMENT.gpu },
+  { label: 'Memory', value: ENVIRONMENT.ram },
+  { label: 'Display', value: ENVIRONMENT.display },
+  { label: 'Network', value: ENVIRONMENT.network },
+];
+---
+
+<section class="section stack" id="stack" aria-labelledby="stack-title">
+  <div class="container">
+    <header class="section-head" data-reveal-group>
+      <p class="eyebrow" data-reveal>03 — Toolkit</p>
+      <div class="section-head__row">
+        <h2 class="section-title" id="stack-title" data-reveal>
+          Tools I actually<br /><em class="serif">reach for.</em>
+        </h2>
+        <p class="section-head__aside" data-reveal>
+          No logo wall for things I opened once. This is the working set — the languages,
+          libraries and daily environment behind the projects on this page.
+        </p>
+      </div>
+    </header>
+
+    <div class="stack-explorer" data-stack data-reveal>
+      <div class="stack-explorer__tabs" role="tablist" aria-label="Toolkit categories" aria-orientation="vertical">
+        {STACK_GROUPS.map((group, index) => (
+          <button
+            type="button"
+            class="stack-tab"
+            role="tab"
+            id={`stack-tab-${group.id}`}
+            aria-controls={`stack-panel-${group.id}`}
+            aria-selected={index === 0 ? 'true' : 'false'}
+            tabindex={index === 0 ? 0 : -1}
+            data-stack-tab={group.id}
+          >
+            <span class="stack-tab__index">{group.index}</span>
+            <span class="stack-tab__label">{group.label}</span>
+            <span class="stack-tab__count">{String(group.items.length).padStart(2, '0')}</span>
+            <Icon name="arrow-right" size={18} class="stack-tab__arrow" />
+          </button>
+        ))}
+        <p class="stack-explorer__hint">
+          <span class="kbd">↑</span><span class="kbd">↓</span> move between groups
+        </p>
+      </div>
+
+      <div class="stack-explorer__panels">
+        {STACK_GROUPS.map((group, index) => (
+          <div
+            class="stack-panel"
+            role="tabpanel"
+            id={`stack-panel-${group.id}`}
+            aria-labelledby={`stack-tab-${group.id}`}
+            tabindex="0"
+            hidden={index !== 0}
+            data-stack-panel={group.id}
+          >
+            <div class="stack-panel__intro">
+              <h3 class="stack-panel__headline">{group.headline}</h3>
+              <p class="stack-panel__body">{group.body}</p>
+            </div>
+            <ul class="stack-items">
+              {group.items.map((item) => (
+                <li class="stack-item">
+                  <span class="stack-item__mark" aria-hidden="true"></span>
+                  <span class="stack-item__name">{item.name}</span>
+                  <span class="stack-item__note">{item.note}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="rig" data-reveal-group>
+      <div class="rig__card" data-reveal>
+        <div class="rig__head">
+          <p class="eyebrow eyebrow--plain">Daily environment</p>
+          <span class="mono rig__mono">Arch / Hyprland</span>
+        </div>
+        <ul class="rig__chips" aria-label="Linux environment tools">
+          {softwareEnv.map((tool) => <li>{tool}</li>)}
+        </ul>
+      </div>
+      <div class="rig__card rig__card--hardware" data-reveal>
+        <div class="rig__head">
+          <p class="eyebrow eyebrow--plain">The machine</p>
+          <span class="mono rig__mono">Desktop</span>
+        </div>
+        <dl class="rig__specs">
+          {hardware.map((spec) => (
+            <div>
+              <dt>{spec.label}</dt>
+              <dd>{spec.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,66 @@
+---
+import Icon from './Icon.astro';
+import { CONTACT_EMAIL, SOCIALS } from '../data/site';
+---
+
+<section class="section contact" id="contact" aria-labelledby="contact-title">
+  <div class="container">
+    <div class="contact__panel" data-reveal>
+      <div class="contact__intro">
+        <p class="eyebrow">05 — Contact</p>
+        <h2 class="contact__title" id="contact-title">
+          Have something<br /><em class="serif">worth building?</em>
+        </h2>
+        <p class="contact__lede">
+          The best way to reach me is a message on any of the platforms below. Ask about a project,
+          trade notes on native audio or Flutter, or just say hello.
+        </p>
+        <div class="contact__status">
+          <span class="status-dot"></span>
+          <span>Replies are human, so they may take a day or two.</span>
+        </div>
+      </div>
+
+      <ul class="contact__list" aria-label="Ways to get in touch">
+        {SOCIALS.map((social) => (
+          <li>
+            <a
+              class="contact-link"
+              href={social.href}
+              target="_blank"
+              rel="me noopener noreferrer"
+              data-cursor="Open"
+            >
+              <span class="contact-link__icon"><Icon name={social.icon} size={21} /></span>
+              <span class="contact-link__main">
+                <span class="contact-link__label">{social.label}</span>
+                <span class="contact-link__note">{social.note}</span>
+              </span>
+              <span class="contact-link__handle">{social.handle}</span>
+              <span class="contact-link__arrow"><Icon name="arrow-up-right" size={19} /></span>
+            </a>
+          </li>
+        ))}
+        {CONTACT_EMAIL && (
+          <li>
+            <a class="contact-link" href={`mailto:${CONTACT_EMAIL}`} data-cursor="Email">
+              <span class="contact-link__icon"><Icon name="mail" size={21} /></span>
+              <span class="contact-link__main">
+                <span class="contact-link__label">Email</span>
+                <span class="contact-link__note">For longer conversations and project details.</span>
+              </span>
+              <span class="contact-link__handle">{CONTACT_EMAIL}</span>
+              <span class="contact-link__arrow"><Icon name="arrow-up-right" size={19} /></span>
+            </a>
+          </li>
+        )}
+      </ul>
+
+      <p class="contact__foot">
+        {CONTACT_EMAIL
+          ? 'No forms, no autoresponders — just a real inbox.'
+          : 'No contact form here on purpose — a real message beats a form that goes nowhere.'}
+      </p>
+    </div>
+  </div>
+</section>

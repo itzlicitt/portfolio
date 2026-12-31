@@ -1,0 +1,172 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import DetailHero from '../../../components/DetailHero.astro';
+import ProjectNav from '../../../components/ProjectNav.astro';
+import Icon from '../../../components/Icon.astro';
+import { PROJECTS } from '../../../data/content';
+
+const project = PROJECTS[0]!;
+
+const facts = [
+  { label: 'Status', value: 'In development — early prototype' },
+  { label: 'Language', value: 'C++20' },
+  { label: 'Framework', value: 'Qt 6 · Qt Quick / QML' },
+  { label: 'Build', value: 'CMake + Ninja' },
+  { label: 'Audio', value: 'GStreamer · playbin3' },
+  { label: 'Platform', value: 'Desktop (native)' },
+];
+
+const have = [
+  { title: 'Local file selection', body: 'The prototype can point at music stored on your own machine and pick files from it.' },
+  { title: 'Format filters', body: 'File selection filters for MP3, FLAC, WAV, OGG, Opus and M4A.' },
+  { title: 'GStreamer integration', body: 'A GStreamer playbin3 pipeline is wired into the app — the groundwork for audio output.' },
+  { title: 'Playback interface', body: 'A basic UI exists around the player to drive the pipeline and see what is happening.' },
+];
+
+const need = [
+  { title: 'Reliable playback', body: 'Making audio actually play dependably, track after track, is the first real milestone — and it is not finished yet.' },
+  { title: 'A complete player', body: 'The prototype is a thin slice of a music player. The library views, queue and everything else that makes a daily driver are still ahead.' },
+  { title: 'Rough edges, on purpose', body: 'The interface and architecture are early. Things will move, get replaced and be rebuilt as the audio core settles.' },
+];
+
+const notes = [
+  { label: 'Why C++ and Qt?', body: 'I wanted to learn native desktop development properly — a compiled language, a mature UI toolkit and a real media pipeline — rather than wrap something else. SONORA is the project I am using to learn it in public.' },
+  { label: 'Why GStreamer?', body: 'GStreamer is the part of the stack that will eventually deal with decoding and output across formats. playbin3 is the modern pipeline element I am building on.' },
+  { label: 'What about Kotlin?', body: 'Earlier SONORA experiments used Kotlin and Jetpack Compose. That work lives on as a separate architecture and is not the current codebase — the active repo is SONORA-native.' },
+];
+---
+
+<BaseLayout
+  title="SONORA — Native local-file music player | itzlicitt"
+  description="SONORA is an in-development native desktop music player built with C++20, Qt 6, CMake, Ninja and GStreamer. An honest look at the early prototype and what is still to come."
+  ogImage="/og/og-sonora.png"
+  ogImageAlt="SONORA — native desktop music player, concept artwork"
+  ogType="article"
+  bodyClass="page-detail"
+>
+  <DetailHero
+    project={project}
+    lead="A native player for people who keep their music as files. Built in C++20 with Qt 6, CMake, Ninja and GStreamer — currently an early prototype, and described here exactly as it is."
+    facts={facts}
+  />
+
+  <section class="detail-section" aria-labelledby="status-title">
+    <div class="container">
+      <div class="status-banner" data-reveal>
+        <div class="status-banner__head">
+          <span class="status-banner__badge"><span class="status-dot"></span>Early prototype</span>
+          <p class="mono">Status note — no release date is set</p>
+        </div>
+        <h2 class="status-banner__title" id="status-title">In development.<br /><em class="serif">Honestly.</em></h2>
+        <p class="status-banner__body">
+          SONORA is not a finished music player you can download today. The initial prototype
+          covers the first layer — choosing local files, filtering formats, connecting GStreamer and
+          showing a basic playback interface. Reliable playback and the wider player around it are
+          still being built.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="detail-section" aria-labelledby="foundation-title">
+    <div class="container">
+      <header class="detail-head" data-reveal>
+        <p class="eyebrow">01 — Where it stands</p>
+        <h2 class="detail-title" id="foundation-title">What exists today,<br /><em class="serif">and what does not.</em></h2>
+      </header>
+
+      <div class="split">
+        <div class="split__col" data-reveal="left">
+          <h3 class="split__title">
+            <span class="split__mark split__mark--on"></span>
+            In the prototype
+          </h3>
+          <ul class="check-list">
+            {have.map((item) => (
+              <li>
+                <span class="check-list__icon"><Icon name="check" size={15} /></span>
+                <div>
+                  <strong>{item.title}</strong>
+                  <p>{item.body}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="split__col split__col--dim" data-reveal="right">
+          <h3 class="split__title">
+            <span class="split__mark"></span>
+            Still being built
+          </h3>
+          <ul class="todo-list">
+            {need.map((item) => (
+              <li>
+                <span class="todo-list__icon" aria-hidden="true"></span>
+                <div>
+                  <strong>{item.title}</strong>
+                  <p>{item.body}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p class="split__foot">
+            There is no public build or repository link for SONORA yet. When there is something
+            worth trying, it will show up <a href="https://github.com/itzlicitt" target="_blank" rel="me noopener noreferrer">on GitHub <Icon name="arrow-up-right" size={13} /></a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="detail-section" aria-labelledby="stack-title">
+    <div class="container">
+      <header class="detail-head" data-reveal>
+        <p class="eyebrow">02 — Under the hood</p>
+        <h2 class="detail-title" id="stack-title">A native stack,<br /><em class="serif">chosen to learn.</em></h2>
+      </header>
+
+      <div class="stack-rows" data-reveal-group>
+        {[
+          { name: 'C++20', role: 'Application language', note: 'The core of SONORA-native — memory, ownership and modern C++ are all part of the exercise.' },
+          { name: 'Qt 6 + Qt Quick / QML', role: 'Interface', note: 'A native desktop shell with a declarative QML interface layer on top.' },
+          { name: 'CMake + Ninja', role: 'Build system', note: 'Configure with CMake, build fast with Ninja.' },
+          { name: 'GStreamer playbin3', role: 'Media pipeline', note: 'The playback foundation, intended to handle local formats like FLAC, WAV, MP3, OGG and Opus.' },
+        ].map((row, index) => (
+          <div class="stack-row" data-reveal>
+            <span class="stack-row__index">0{index + 1}</span>
+            <span class="stack-row__name">{row.name}</span>
+            <span class="stack-row__role">{row.role}</span>
+            <p class="stack-row__note">{row.note}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="detail-section" aria-labelledby="notes-title">
+    <div class="container">
+      <header class="detail-head" data-reveal>
+        <p class="eyebrow">03 — Notes</p>
+        <h2 class="detail-title" id="notes-title">Why it looks<br /><em class="serif">like this.</em></h2>
+      </header>
+
+      <div class="note-grid" data-reveal-group>
+        {notes.map((note, index) => (
+          <article class="note-card" data-reveal>
+            <span class="note-card__index">0{index + 1}</span>
+            <h3 class="note-card__title">{note.label}</h3>
+            <p class="note-card__body">{note.body}</p>
+          </article>
+        ))}
+      </div>
+
+      <p class="detail-disclaimer" data-reveal>
+        <Icon name="spark" size={16} />
+        <span>The artwork on this page is concept artwork made for this site — not a screenshot of SONORA.</span>
+      </p>
+    </div>
+  </section>
+
+  <ProjectNav current="sonora" />
+</BaseLayout>

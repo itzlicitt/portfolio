@@ -1,0 +1,58 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { CONTACT_EMAIL, NAV_ITEMS, SOCIALS } from '../data/site';
+import { sectionHref } from '../lib/links';
+
+const pathname = Astro.url.pathname;
+const year = new Date().getFullYear();
+const links = [...NAV_ITEMS.map((item) => ({ label: item.label, href: sectionHref(item.id, pathname) })), { label: 'Contact', href: sectionHref('contact', pathname) }];
+const topHref = sectionHref('top', pathname);
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__top">
+    <div class="site-footer__brand">
+      <Logo href={pathname === '/' ? '#top' : '/'} class="logo--footer" />
+      <p class="site-footer__tagline">Independent by choice.<br /><em>Building by curiosity.</em></p>
+    </div>
+
+    <div class="site-footer__columns">
+      <nav aria-label="Footer">
+        <p class="site-footer__label">Index</p>
+        <ul class="site-footer__links">
+          {links.map((link) => (
+            <li><a href={link.href}>{link.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <div>
+        <p class="site-footer__label">Elsewhere</p>
+        <ul class="site-footer__links">
+          {SOCIALS.map((social) => (
+            <li>
+              <a href={social.href} target="_blank" rel="me noopener noreferrer">
+                {social.label}
+                <span class="sr-only"> (opens in new tab)</span>
+                <Icon name="arrow-up-right" size={14} />
+              </a>
+            </li>
+          ))}
+          {CONTACT_EMAIL && (
+            <li><a href={`mailto:${CONTACT_EMAIL}`}>Email<Icon name="arrow-up-right" size={14} /></a></li>
+          )}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="site-footer__word" aria-hidden="true">itzlicitt</div>
+
+  <div class="container site-footer__bottom">
+    <p>© {year} itzlicitt. Built and maintained by me, on Arch Linux.</p>
+    <a class="site-footer__top-link" href={topHref}>
+      Back to top
+      <Icon name="arrow-up" size={15} />
+    </a>
+  </div>
+</footer>
